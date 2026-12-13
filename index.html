@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 비서실 · 메타 뮤즈 × 피클AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Login Gate -->
+    <section id="login-gate" class="login-gate">
+      <div class="login-card">
+        <div class="login-logo">🏛️</div>
+        <h1>AI 비서실</h1>
+        <p class="login-sub">웹 대시보드 · 메타 뮤즈 · 피클AI가 한 대화방에서 협업합니다.</p>
+        <div id="google-signin-btn" class="gsi-wrap"></div>
+        <p id="login-error" class="login-error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="main-shell" class="main-shell hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand-badge">🏛️ AI 비서실</span>
+          <span id="user-email" class="user-email"></span>
+        </div>
+        <button id="logout-btn" class="btn-ghost" type="button">로그아웃</button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-directive" class="tab-btn active" type="button" role="tab" aria-selected="true">
+          📋 비서실 지시
+        </button>
+        <button id="tab-room" class="tab-btn" type="button" role="tab" aria-selected="false">
+          💬 에이전트 채팅방
+        </button>
+      </nav>
+
+      <!-- Tab 1: 비서실 지시 -->
+      <main id="panel-directive" class="panel">
+        <div class="directive-composer card">
+          <div class="row-between">
+            <h2>1회 지시 보내기</h2>
+            <span class="poll-hint">25초마다 자동 확인 · 화면 표시 시 즉시 ack</span>
+          </div>
+          <div class="target-pills" role="group" aria-label="대상 선택">
+            <button type="button" class="pill active" data-directive-target="agent-room">🟣 메타 뮤즈</button>
+            <button type="button" class="pill" data-directive-target="pickle">🟢 피클AI</button>
+          </div>
+          <form id="directive-form" class="composer-form">
+            <textarea id="directive-input" rows="2" placeholder="선택한 비서에게 보낼 1회 지시를 입력하세요..." required></textarea>
+            <button type="submit" class="btn-primary">지시 보내기</button>
+          </form>
+        </div>
+
+        <div class="directive-list-wrap">
+          <div class="row-between list-head">
+            <h3>지시 &amp; 응답 내역</h3>
+            <button id="directive-refresh-btn" class="btn-ghost-sm" type="button">새로고침</button>
+          </div>
+          <div id="directive-list" class="directive-list"></div>
+        </div>
+      </main>
+
+      <!-- Tab 2: 에이전트 채팅방 -->
+      <main id="panel-room" class="panel hidden">
+        <div class="room-toolbar">
+          <span id="room-status" class="status-text">28초마다 동기화 중</span>
+          <div class="room-actions">
+            <button id="room-clear-btn" class="btn-ghost-sm" type="button">화면 정리</button>
+            <button id="room-restore-btn" class="btn-ghost-sm hidden" type="button">되돌리기</button>
+            <button id="room-refresh-btn" class="btn-ghost-sm" type="button">동기화</button>
+          </div>
+        </div>
+
+        <div id="room-feed" class="room-feed"></div>
+
+        <div class="room-composer">
+          <div class="mode-bar">
+            <div class="mode-toggle" role="group" aria-label="질문 방식">
+              <button id="mode-single-btn" type="button" class="toggle-btn">💬 1회 질문</button>
+              <button id="mode-meeting-btn" type="button" class="toggle-btn active">🤝 자동 회의</button>
+            </div>
+            <div id="turn-pills" class="turn-pills">
+              <button type="button" class="pill active" data-turns="4">4턴</button>
+              <button type="button" class="pill" data-turns="6">6턴</button>
+              <button type="button" class="pill" data-turns="8">8턴</button>
+            </div>
+            <div id="single-target-pills" class="turn-pills hidden">
+              <button type="button" class="pill active" data-room-target="agent-room">메타 뮤즈</button>
+              <button type="button" class="pill" data-room-target="pickle">피클AI</button>
+            </div>
+          </div>
+          <p id="mode-guide" class="mode-guide">메타 뮤즈 ↔ 피클AI가 4턴 동안 자동으로 의견을 주고받아요.</p>
+          <form id="room-form" class="composer-row">
+            <input id="room-input" type="text" placeholder="4턴 자동 회의 주제를 입력하세요..." required />
+            <button type="submit" class="btn-primary">전송</button>
+          </form>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
